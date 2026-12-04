@@ -1,0 +1,38 @@
+version: "3.8"
+
+services:
+  api:
+    build:
+      context: ./
+      dockerfile: dockerfile
+    container_name: eim31_api
+    ports:
+      - "8181:8181"
+    volumes:
+      - ./src:/home/app/src
+      - ./prisma:/home/app/prisma
+    networks:
+      - app-network
+    links:
+      - mysqldb
+
+  mysqldb:
+    image: mysql:8.0.21
+    container_name: name
+    platform: linux/amd64
+    env_file:
+      - ./.env
+    ports:
+      - 3307:3307
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+   mysql_data: {}
+  

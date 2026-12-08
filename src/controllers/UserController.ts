@@ -26,7 +26,7 @@ export class UserController {
     async findAllUsers(req: Request, res: Response){
         try {
             const result = await this.userService.getAll()
-            return res.status(201).json({
+            return res.status(200).json({
                 mensage: 'Sucesso',
                 result
             })
